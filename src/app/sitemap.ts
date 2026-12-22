@@ -1,11 +1,12 @@
 import { listContractors } from "@/lib/contractors";
 import { STATE_GUIDES } from "@/lib/regions";
+import { getSiteUrl } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
 export default async function sitemap() {
   const contractors = await listContractors();
-  const base = "";
+  const base = await getSiteUrl();
   return [
     { url: `${base}/`, changeFrequency: "weekly" as const, priority: 1 },
     { url: `${base}/directory`, changeFrequency: "daily" as const, priority: 0.9 },

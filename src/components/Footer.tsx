@@ -8,7 +8,7 @@ export function Footer() {
           <p className="font-serif text-xl">LevelLine Pros</p>
           <p className="mt-2 text-sm text-white/70">
             An independent directory for comparing foundation repair, piering, slab leveling, crawlspace
-            encapsulation, and basement waterproofing contractors. levellinepros.com
+            encapsulation, and basement waterproofing contractors.
           </p>
         </div>
         <div className="text-sm text-white/80">

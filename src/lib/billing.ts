@@ -55,6 +55,9 @@ export async function createCheckoutSession(input: {
     success_url: `${origin}/for-contractors/success?session=${id}&stripe={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origin}/for-contractors`,
     metadata: { checkout_id: id, contractor_slug: input.contractorSlug, tier: input.tier },
+    subscription_data: {
+      metadata: { checkout_id: id, contractor_slug: input.contractorSlug, tier: input.tier },
+    },
   });
 
   if (!session.url) {
@@ -71,11 +74,12 @@ type CheckoutRow = {
   tier: string;
   status: string;
   stripe_session_id: string | null;
+  stripe_subscription_id: string | null;
 };
 
 async function getCheckout(sessionId: string): Promise<CheckoutRow | null> {
   const rows = await sql<CheckoutRow>(
-    "select id, contractor_slug, tier, status, stripe_session_id from checkout_sessions where id = $1",
+    "select id, contractor_slug, tier, status, stripe_session_id, stripe_subscription_id from checkout_sessions where id = $1",
     [sessionId],
   );
   return rows[0] ?? null;
@@ -196,9 +200,85 @@ export async function completeCheckout(sessionId: string): Promise<{ ok: boolean
     );
   }
 
+  const stripe = getStripe();
+  let subscriptionId = session.stripe_subscription_id;
+  if (stripe && session.stripe_session_id && !subscriptionId) {
+    const stripeSession = await stripe.checkout.sessions.retrieve(session.stripe_session_id);
+    subscriptionId =
+      typeof stripeSession.subscription === "string"
+        ? stripeSession.subscription
+        : stripeSession.subscription?.id ?? null;
+  }
+
   await sql(
-    "update checkout_sessions set status = 'complete', completed_at = now() where id = $1",
-    [sessionId],
+    `update checkout_sessions
+     set status = 'complete', completed_at = now(), stripe_subscription_id = coalesce($2, stripe_subscription_id)
+     where id = $1`,
+    [sessionId, subscriptionId],
   );
   return { ok: true, message: "Sponsorship is active on the listing." };
+}
+
+const DOWNGRADE_STATUSES = new Set(["canceled", "unpaid", "past_due"]);
+
+export async function rememberSubscriptionId(checkoutId: string, subscriptionId: string): Promise<void> {
+  await sql(
+    "update checkout_sessions set stripe_subscription_id = $2 where id = $1",
+    [checkoutId, subscriptionId],
+  );
+}
+
+export async function downgradeCanceledSubscription(input: {
+  subscriptionId: string;
+  status: string;
+  checkoutId?: string | null;
+  contractorSlug?: string | null;
+}): Promise<void> {
+  if (!DOWNGRADE_STATUSES.has(input.status) && input.status !== "deleted") return;
+
+  let checkout: CheckoutRow | null =
+    (
+      await sql<CheckoutRow>(
+        `select id, contractor_slug, tier, status, stripe_session_id, stripe_subscription_id
+         from checkout_sessions where stripe_subscription_id = $1 limit 1`,
+        [input.subscriptionId],
+      )
+    )[0] ?? null;
+
+  if (!checkout && input.checkoutId) {
+    checkout = (await getCheckout(input.checkoutId)) ?? null;
+  }
+
+  const slug = checkout?.contractor_slug || input.contractorSlug?.trim() || "";
+  if (!slug) return;
+
+  if (checkout) {
+    await sql(
+      `update checkout_sessions
+       set status = 'canceled', stripe_subscription_id = coalesce(stripe_subscription_id, $2)
+       where id = $1`,
+      [checkout.id, input.subscriptionId],
+    );
+  } else {
+    await sql(
+      `update checkout_sessions
+       set status = 'canceled'
+       where contractor_slug = $1 and status = 'complete'`,
+      [slug],
+    );
+  }
+
+  const remaining = await sql<{ tier: string }>(
+    `select tier from checkout_sessions
+     where contractor_slug = $1 and status = 'complete'`,
+    [slug],
+  );
+  const exclusive = remaining.some((row) => row.tier === "exclusive");
+  const featured = exclusive || remaining.some((row) => row.tier === "featured");
+  await sql(
+    `update contractors
+     set exclusive_city_sponsor = $2, featured = $3, updated_at = now()
+     where slug = $1`,
+    [slug, exclusive, featured],
+  );
 }

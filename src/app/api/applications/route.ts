@@ -1,4 +1,5 @@
 import { sql } from "@/lib/db";
+import { notifyLead } from "@/lib/notify";
 import {
   clip,
   isEmail,
@@ -65,6 +66,20 @@ export async function POST(request: Request) {
      values ($1,$2,$3,$4,$5,$6,$7,$8)`,
     [companyName, contactName, email, phone, city, state, specialties || null, notes || null],
   );
+
+  await notifyLead({
+    kind: "application",
+    payload: {
+      companyName,
+      contactName,
+      email,
+      phone,
+      city,
+      state,
+      specialties: specialties || null,
+      notes: notes || null,
+    },
+  });
 
   if (contentType.includes("application/json")) {
     return Response.json({ ok: true });

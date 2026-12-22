@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { getSiteUrl } from "@/lib/site";
 import "./globals.css";
 
 const sourceSans = Source_Sans_3({
@@ -16,14 +17,19 @@ const sourceSerif = Source_Serif_4({
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: {
-    default: "LevelLine Pros | Foundation Repair & Basement Waterproofing Directory",
-    template: "%s | LevelLine Pros",
-  },
-  description:
-    "Compare local foundation repair, piering, slab leveling, crawlspace encapsulation, and basement waterproofing contractors. Request a free inspection with no broker spam.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const siteUrl = await getSiteUrl();
+  return {
+    metadataBase: siteUrl ? new URL(siteUrl) : undefined,
+    alternates: { canonical: "/" },
+    title: {
+      default: "LevelLine Pros | Foundation Repair & Basement Waterproofing Directory",
+      template: "%s | LevelLine Pros",
+    },
+    description:
+      "Compare local foundation repair, piering, slab leveling, crawlspace encapsulation, and basement waterproofing contractors. Request a free inspection with no broker spam.",
+  };
+}
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

@@ -1,4 +1,5 @@
 import { getContractorBySlug, insertLead, recentLeadCount } from "@/lib/contractors";
+import { notifyLead } from "@/lib/notify";
 import {
   clip,
   isEmail,
@@ -64,6 +65,24 @@ export async function POST(request: Request) {
     zip: zip || undefined,
     problemType,
     details: details || undefined,
+  });
+
+  await notifyLead({
+    kind: "inspection",
+    payload: {
+      id: lead.id,
+      contractorSlug: contractor.slug,
+      contractorName: contractor.name,
+      name,
+      email,
+      phone,
+      address: address || null,
+      city: city || null,
+      state: state || null,
+      zip: zip || null,
+      problemType,
+      details: details || null,
+    },
   });
 
   return Response.json({ ok: true, id: lead.id });
