@@ -82,28 +82,23 @@ export function tokensMatch(provided: string, expected: string): boolean {
   return timingSafeEqual(a, b);
 }
 
-function loginClientKey(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-  const raw = forwarded || request.headers.get("x-real-ip") || "unknown";
-  return createHmac("sha256", "levelline-login").update(raw).digest("hex");
-}
+const ADMIN_LOGIN_KEY = "global";
 
-export async function adminLoginBlocked(request: Request): Promise<boolean> {
-  const key = loginClientKey(request);
+export async function adminLoginBlocked(): Promise<boolean> {
   const rows = await sql<{ count: string }>(
     `select count(*)::text as count from admin_login_attempts
      where client_key = $1 and attempted_at > now() - interval '15 minutes'`,
-    [key],
+    [ADMIN_LOGIN_KEY],
   );
   return Number(rows[0]?.count ?? 0) >= 5;
 }
 
-export async function recordAdminLoginFailure(request: Request): Promise<void> {
-  await sql("insert into admin_login_attempts (client_key) values ($1)", [loginClientKey(request)]);
+export async function recordAdminLoginFailure(): Promise<void> {
+  await sql("insert into admin_login_attempts (client_key) values ($1)", [ADMIN_LOGIN_KEY]);
 }
 
-export async function clearAdminLoginFailures(request: Request): Promise<void> {
-  await sql("delete from admin_login_attempts where client_key = $1", [loginClientKey(request)]);
+export async function clearAdminLoginFailures(): Promise<void> {
+  await sql("delete from admin_login_attempts where client_key = $1", [ADMIN_LOGIN_KEY]);
 }
 
 export function sameOriginOk(request: Request): boolean {

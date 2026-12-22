@@ -23,9 +23,7 @@ export async function POST(request: Request) {
 
   if (event.type === "checkout.session.completed") {
     const session = event.data.object;
-    const paid =
-      session.status === "complete" &&
-      (session.payment_status === "paid" || session.payment_status === "no_payment_required");
+    const paid = session.status === "complete" && session.payment_status === "paid";
     if (paid) {
       const checkoutId = session.metadata?.checkout_id;
       if (checkoutId) {

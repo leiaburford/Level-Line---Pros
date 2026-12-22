@@ -165,9 +165,7 @@ export async function completePaidStripeCheckout(
   }
 
   const stripeSession = await stripe.checkout.sessions.retrieve(stripeSessionId);
-  const paid =
-    stripeSession.status === "complete" &&
-    (stripeSession.payment_status === "paid" || stripeSession.payment_status === "no_payment_required");
+  const paid = stripeSession.status === "complete" && stripeSession.payment_status === "paid";
   if (!paid || stripeSession.metadata?.checkout_id !== sessionId) {
     return { ok: false, message: "Payment is not complete yet." };
   }

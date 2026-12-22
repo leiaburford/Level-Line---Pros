@@ -132,12 +132,22 @@ function splitCsvLine(line: string): string[] {
   return out;
 }
 
+function neutralizeCsvCell(value: unknown): string {
+  const text = value == null ? "" : String(value);
+  if (text.length === 0) return text;
+  const first = text[0];
+  if (first === "=" || first === "+" || first === "-" || first === "@" || first === "\t" || first === "\r") {
+    return `'${text}`;
+  }
+  return text;
+}
+
 export function toCsv(rows: Record<string, unknown>[]): string {
   if (rows.length === 0) return "";
   const headers = Object.keys(rows[0]);
   const escape = (value: unknown) => {
-    const text = value == null ? "" : String(value);
-    return /[",\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
+    const text = neutralizeCsvCell(value);
+    return /[",\n\r]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
   };
   return [headers.join(","), ...rows.map((row) => headers.map((h) => escape(row[h])).join(","))].join("\n");
 }

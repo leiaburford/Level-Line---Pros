@@ -7,9 +7,10 @@ import {
   recordAdminLoginFailure,
   tokensMatch,
 } from "@/lib/auth";
+import { clip, PUBLIC_BODY_LIMITS, parseJsonObject, readCappedText } from "@/lib/public-write";
 
 export async function POST(request: Request) {
-  if (await adminLoginBlocked(request)) {
+  if (await adminLoginBlocked()) {
     return Response.json({ error: "Too many login attempts. Try again later." }, { status: 429 });
   }
 
@@ -17,14 +18,21 @@ export async function POST(request: Request) {
   if (!expected) {
     return Response.json({ error: "Admin access is not configured." }, { status: 503 });
   }
-  const body = (await request.json()) as { token?: string };
-  const token = String(body.token ?? "");
+
+  const raw = await readCappedText(request, PUBLIC_BODY_LIMITS.adminLogin);
+  if (!raw.ok) return raw.response;
+  const body = parseJsonObject(raw.text);
+  if (!body) {
+    return Response.json({ error: "Send a JSON login request." }, { status: 400 });
+  }
+
+  const token = clip(body.token, 200);
   if (!tokensMatch(token, expected)) {
-    await recordAdminLoginFailure(request);
+    await recordAdminLoginFailure();
     return Response.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  await clearAdminLoginFailures(request);
+  await clearAdminLoginFailures();
   const session = await createAdminSession();
   const response = Response.json({ ok: true });
   response.headers.append(
