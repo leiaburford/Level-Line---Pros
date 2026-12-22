@@ -39,8 +39,9 @@ export default async function SandboxCheckoutPage({
       <p className="text-sm uppercase tracking-wide text-copper">Preview checkout</p>
       <h1 className="mt-2 font-serif text-4xl text-slate">Confirm sponsorship</h1>
       <p className="mt-3 text-muted">
-        Stripe keys are not configured, so this sandbox checkout upgrades the listing without charging a
-        card. Live billing turns on automatically when STRIPE_SECRET_KEY is set.
+        Stripe keys are not configured, so this preview checkout saves the upgrade request without charging
+        a card and without changing the listing tier. Live billing turns on automatically when
+        STRIPE_SECRET_KEY is set.
       </p>
       <div className="mt-6 rounded-xl border border-line bg-white p-5">
         <p className="font-medium">{tier.name}</p>

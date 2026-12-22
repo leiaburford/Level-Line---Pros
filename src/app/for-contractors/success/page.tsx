@@ -20,9 +20,7 @@ export default async function CheckoutSuccessPage({
     if (status.complete) {
       message = status.message;
     } else if (!stripeConfigured()) {
-      message = status.found
-        ? "Preview checkout is not complete yet. Finish checkout to upgrade this listing."
-        : status.message;
+      message = status.message;
     } else if (!stripe) {
       message = "Payment is not complete yet.";
     }

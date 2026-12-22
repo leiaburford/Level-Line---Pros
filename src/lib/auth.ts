@@ -82,6 +82,30 @@ export function tokensMatch(provided: string, expected: string): boolean {
   return timingSafeEqual(a, b);
 }
 
+function loginClientKey(request: Request): string {
+  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  const raw = forwarded || request.headers.get("x-real-ip") || "unknown";
+  return createHmac("sha256", "levelline-login").update(raw).digest("hex");
+}
+
+export async function adminLoginBlocked(request: Request): Promise<boolean> {
+  const key = loginClientKey(request);
+  const rows = await sql<{ count: string }>(
+    `select count(*)::text as count from admin_login_attempts
+     where client_key = $1 and attempted_at > now() - interval '15 minutes'`,
+    [key],
+  );
+  return Number(rows[0]?.count ?? 0) >= 5;
+}
+
+export async function recordAdminLoginFailure(request: Request): Promise<void> {
+  await sql("insert into admin_login_attempts (client_key) values ($1)", [loginClientKey(request)]);
+}
+
+export async function clearAdminLoginFailures(request: Request): Promise<void> {
+  await sql("delete from admin_login_attempts where client_key = $1", [loginClientKey(request)]);
+}
+
 export function sameOriginOk(request: Request): boolean {
   const site = request.headers.get("sec-fetch-site");
   if (site === "same-origin" || site === "none") return true;

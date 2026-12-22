@@ -15,6 +15,10 @@ export function AdminLoginForm() {
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ token: form.get("token") }),
     });
+    if (response.status === 429) {
+      setError("Too many login attempts. Try again later.");
+      return;
+    }
     if (!response.ok) {
       setError("That token was not accepted.");
       return;

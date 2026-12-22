@@ -7,9 +7,18 @@ import type { Contractor, Lead } from "@/lib/types";
 export function AdminDashboard({
   contractors,
   leads,
+  upgradeRequests,
 }: {
   contractors: Contractor[];
   leads: Lead[];
+  upgradeRequests: {
+    id: string;
+    contractor_slug: string;
+    contact_email: string;
+    tier: string;
+    status: string;
+    created_at: string;
+  }[];
 }) {
   const router = useRouter();
   const [message, setMessage] = useState("");
@@ -71,6 +80,36 @@ export function AdminDashboard({
         <button className="mt-3 rounded-md bg-slate px-3 py-2 text-sm text-white">Import CSV</button>
       </form>
       {message ? <p className="mt-3 text-sm">{message}</p> : null}
+
+      <h2 className="mt-10 font-serif text-2xl text-slate">Upgrade requests ({upgradeRequests.length})</h2>
+      <p className="mt-1 text-sm text-muted">
+        Preview checkout saves these requests. Listing tiers change only after payment is confirmed or an
+        admin updates the listing.
+      </p>
+      <div className="mt-3 overflow-x-auto rounded-xl border border-line bg-white">
+        <table className="min-w-full text-left text-sm">
+          <thead className="bg-sand text-muted">
+            <tr>
+              <th className="px-3 py-2">When</th>
+              <th className="px-3 py-2">Listing</th>
+              <th className="px-3 py-2">Tier</th>
+              <th className="px-3 py-2">Email</th>
+              <th className="px-3 py-2">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {upgradeRequests.map((request) => (
+              <tr key={request.id} className="border-t border-line">
+                <td className="px-3 py-2">{new Date(request.created_at).toLocaleString()}</td>
+                <td className="px-3 py-2">{request.contractor_slug}</td>
+                <td className="px-3 py-2">{request.tier}</td>
+                <td className="px-3 py-2">{request.contact_email}</td>
+                <td className="px-3 py-2">{request.status}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
       <h2 className="mt-10 font-serif text-2xl text-slate">Inspection leads ({leads.length})</h2>
       <div className="mt-3 overflow-x-auto rounded-xl border border-line bg-white">

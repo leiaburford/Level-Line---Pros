@@ -99,6 +99,14 @@ export async function readCheckoutStatus(sessionId: string): Promise<{
       message: "Sponsorship is active on the listing.",
     };
   }
+  if (session.status === "requested") {
+    return {
+      found: true,
+      complete: false,
+      slug: session.contractor_slug,
+      message: "Upgrade request saved. Featured and sponsor placement are applied after billing is confirmed.",
+    };
+  }
   return {
     found: true,
     complete: false,
@@ -116,7 +124,32 @@ export async function completeSandboxCheckout(sessionId: string): Promise<{ ok: 
   if (session.stripe_session_id) {
     return { ok: false, message: "This checkout requires a verified payment." };
   }
-  return completeCheckout(sessionId);
+  if (session.status === "requested" || session.status === "complete") {
+    return {
+      ok: true,
+      message: "Upgrade request saved. Featured and sponsor placement are applied after billing is confirmed.",
+    };
+  }
+  await sql(
+    "update checkout_sessions set status = 'requested', completed_at = now() where id = $1 and status = 'pending'",
+    [sessionId],
+  );
+  return {
+    ok: true,
+    message: "Upgrade request saved. Featured and sponsor placement are applied after billing is confirmed.",
+  };
+}
+
+export async function listUpgradeRequests(): Promise<
+  { id: string; contractor_slug: string; contact_email: string; tier: string; status: string; created_at: string }[]
+> {
+  return sql(
+    `select id, contractor_slug, contact_email, tier, status, created_at
+     from checkout_sessions
+     where status in ('requested', 'pending')
+     order by created_at desc
+     limit 100`,
+  );
 }
 
 export async function completePaidStripeCheckout(
@@ -145,10 +178,7 @@ export async function completeCheckout(sessionId: string): Promise<{ ok: boolean
   const session = await getCheckout(sessionId);
   if (!session) return { ok: false, message: "Checkout session not found." };
   if (session.status === "complete") return { ok: true, message: "Sponsorship is active on the listing." };
-  if (stripeConfigured() && !session.stripe_session_id) {
-    return { ok: false, message: "This checkout requires a verified payment." };
-  }
-  if (!stripeConfigured() && session.stripe_session_id) {
+  if (!session.stripe_session_id) {
     return { ok: false, message: "This checkout requires a verified payment." };
   }
 

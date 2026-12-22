@@ -1,6 +1,7 @@
 import { AdminDashboard } from "@/components/AdminDashboard";
 import { AdminLoginForm } from "@/components/AdminLoginForm";
 import { adminConfigured, getAdminToken, isAdminRequest } from "@/lib/auth";
+import { listUpgradeRequests } from "@/lib/billing";
 import { listContractors, listLeads } from "@/lib/contractors";
 
 export const metadata = {
@@ -10,8 +11,12 @@ export const metadata = {
 
 export default async function AdminPage() {
   if (await isAdminRequest()) {
-    const [contractors, leads] = await Promise.all([listContractors(), listLeads()]);
-    return <AdminDashboard contractors={contractors} leads={leads} />;
+    const [contractors, leads, upgradeRequests] = await Promise.all([
+      listContractors(),
+      listLeads(),
+      listUpgradeRequests(),
+    ]);
+    return <AdminDashboard contractors={contractors} leads={leads} upgradeRequests={upgradeRequests} />;
   }
 
   const configured = await adminConfigured();

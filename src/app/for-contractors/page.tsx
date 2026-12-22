@@ -22,7 +22,7 @@ export default async function ForContractorsPage({
         and Exclusive City Sponsor tiers raise placement without selling leads to brokers.
       </p>
       <p className="mt-2 text-sm text-muted">
-        Billing mode: {liveBilling ? "Stripe Checkout is configured." : "Preview checkout is active until Stripe keys are added."}
+        Billing mode: {liveBilling ? "Stripe Checkout is configured." : "Preview checkout saves upgrade requests until Stripe keys are added. Listing tiers stay unchanged until payment is confirmed."}
       </p>
       {applied ? (
         <p className="mt-3 rounded-md bg-white p-3 text-sm">Listing request received. The directory team will review it.</p>

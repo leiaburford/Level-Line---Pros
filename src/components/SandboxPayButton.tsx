@@ -31,7 +31,7 @@ export function SandboxPayButton({ sessionId }: { sessionId: string }) {
         disabled={saving}
         className="w-full rounded-md bg-copper px-4 py-2 font-medium text-white hover:bg-copper-dark disabled:opacity-60"
       >
-        {saving ? "Activating…" : "Complete preview checkout"}
+        {saving ? "Saving request…" : "Save upgrade request"}
       </button>
       {error ? <p className="mt-2 text-sm text-red-700">{error}</p> : null}
     </div>

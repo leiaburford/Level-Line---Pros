@@ -8,7 +8,7 @@ Homeowners can compare local specialists, regional soil and water-table notes, a
 
 - Next.js App Router, TypeScript, Tailwind CSS
 - Postgres when `DATABASE_URL` is set; PGlite locally
-- Stripe Checkout when `STRIPE_SECRET_KEY` is set; preview checkout otherwise
+- Stripe Checkout when `STRIPE_SECRET_KEY` is set; preview checkout otherwise saves the upgrade request without applying Featured or Sponsor tiers
 
 ## Local
 
