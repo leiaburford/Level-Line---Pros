@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { LeadForm } from "@/components/LeadForm";
 import { getContractorBySlug } from "@/lib/contractors";
 import { formatCostRange } from "@/lib/format";
+import { jsonLdScript } from "@/lib/jsonld";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -34,7 +35,7 @@ export default async function ContractorPage({ params }: { params: Promise<{ slu
 
   return (
     <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 lg:grid-cols-[1.2fr_0.8fr]">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(jsonLd) }} />
       <article>
         <div className="flex flex-wrap gap-2 text-xs">
           {contractor.sample ? (

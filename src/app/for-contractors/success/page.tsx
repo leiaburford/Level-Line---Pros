@@ -1,24 +1,31 @@
 import Link from "next/link";
-import { completeCheckout } from "@/lib/billing";
-import { sql } from "@/lib/db";
+import { completePaidStripeCheckout, readCheckoutStatus, stripeConfigured } from "@/lib/billing";
 
 export default async function CheckoutSuccessPage({
   searchParams,
 }: {
-  searchParams: Promise<{ session?: string }>;
+  searchParams: Promise<{ session?: string; stripe?: string }>;
 }) {
-  const { session } = await searchParams;
+  const { session, stripe } = await searchParams;
   let message = "Checkout session missing.";
   let slug = "";
 
   if (session) {
-    const result = await completeCheckout(session);
-    message = result.message;
-    const rows = await sql<{ contractor_slug: string }>(
-      "select contractor_slug from checkout_sessions where id = $1",
-      [session],
-    );
-    slug = rows[0]?.contractor_slug ?? "";
+    if (stripeConfigured() && stripe) {
+      const paid = await completePaidStripeCheckout(session, stripe);
+      message = paid.message;
+    }
+    const status = await readCheckoutStatus(session);
+    slug = status.slug;
+    if (status.complete) {
+      message = status.message;
+    } else if (!stripeConfigured()) {
+      message = status.found
+        ? "Preview checkout is not complete yet. Finish checkout to upgrade this listing."
+        : status.message;
+    } else if (!stripe) {
+      message = "Payment is not complete yet.";
+    }
   }
 
   return (

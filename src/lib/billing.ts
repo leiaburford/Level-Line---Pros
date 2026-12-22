@@ -65,16 +65,92 @@ export async function createCheckoutSession(input: {
   return { id, mode: "stripe", url: session.url };
 }
 
+type CheckoutRow = {
+  id: string;
+  contractor_slug: string;
+  tier: string;
+  status: string;
+  stripe_session_id: string | null;
+};
+
+async function getCheckout(sessionId: string): Promise<CheckoutRow | null> {
+  const rows = await sql<CheckoutRow>(
+    "select id, contractor_slug, tier, status, stripe_session_id from checkout_sessions where id = $1",
+    [sessionId],
+  );
+  return rows[0] ?? null;
+}
+
+export async function readCheckoutStatus(sessionId: string): Promise<{
+  found: boolean;
+  complete: boolean;
+  slug: string;
+  message: string;
+}> {
+  const session = await getCheckout(sessionId);
+  if (!session) {
+    return { found: false, complete: false, slug: "", message: "Checkout session not found." };
+  }
+  if (session.status === "complete") {
+    return {
+      found: true,
+      complete: true,
+      slug: session.contractor_slug,
+      message: "Sponsorship is active on the listing.",
+    };
+  }
+  return {
+    found: true,
+    complete: false,
+    slug: session.contractor_slug,
+    message: "Payment is not complete yet.",
+  };
+}
+
+export async function completeSandboxCheckout(sessionId: string): Promise<{ ok: boolean; message: string }> {
+  if (stripeConfigured()) {
+    return { ok: false, message: "Preview checkout is disabled while Stripe is configured." };
+  }
+  const session = await getCheckout(sessionId);
+  if (!session) return { ok: false, message: "Checkout session not found." };
+  if (session.stripe_session_id) {
+    return { ok: false, message: "This checkout requires a verified payment." };
+  }
+  return completeCheckout(sessionId);
+}
+
+export async function completePaidStripeCheckout(
+  sessionId: string,
+  stripeSessionId: string,
+): Promise<{ ok: boolean; message: string }> {
+  const stripe = getStripe();
+  if (!stripe) return { ok: false, message: "Stripe is not configured." };
+  const session = await getCheckout(sessionId);
+  if (!session) return { ok: false, message: "Checkout session not found." };
+  if (!session.stripe_session_id || session.stripe_session_id !== stripeSessionId) {
+    return { ok: false, message: "Checkout session does not match this payment." };
+  }
+
+  const stripeSession = await stripe.checkout.sessions.retrieve(stripeSessionId);
+  const paid =
+    stripeSession.status === "complete" &&
+    (stripeSession.payment_status === "paid" || stripeSession.payment_status === "no_payment_required");
+  if (!paid || stripeSession.metadata?.checkout_id !== sessionId) {
+    return { ok: false, message: "Payment is not complete yet." };
+  }
+  return completeCheckout(sessionId);
+}
+
 export async function completeCheckout(sessionId: string): Promise<{ ok: boolean; message: string }> {
-  const rows = await sql<{
-    id: string;
-    contractor_slug: string;
-    tier: string;
-    status: string;
-  }>("select id, contractor_slug, tier, status from checkout_sessions where id = $1", [sessionId]);
-  const session = rows[0];
+  const session = await getCheckout(sessionId);
   if (!session) return { ok: false, message: "Checkout session not found." };
   if (session.status === "complete") return { ok: true, message: "Sponsorship is active on the listing." };
+  if (stripeConfigured() && !session.stripe_session_id) {
+    return { ok: false, message: "This checkout requires a verified payment." };
+  }
+  if (!stripeConfigured() && session.stripe_session_id) {
+    return { ok: false, message: "This checkout requires a verified payment." };
+  }
 
   if (session.tier === "exclusive") {
     await sql(

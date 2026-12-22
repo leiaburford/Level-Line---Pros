@@ -23,15 +23,20 @@ export async function POST(request: Request) {
 
   if (event.type === "checkout.session.completed") {
     const session = event.data.object;
-    const checkoutId = session.metadata?.checkout_id;
-    if (checkoutId) {
-      await completeCheckout(checkoutId);
-    } else if (session.id) {
-      const rows = await sql<{ id: string }>(
-        "select id from checkout_sessions where stripe_session_id = $1",
-        [session.id],
-      );
-      if (rows[0]) await completeCheckout(rows[0].id);
+    const paid =
+      session.status === "complete" &&
+      (session.payment_status === "paid" || session.payment_status === "no_payment_required");
+    if (paid) {
+      const checkoutId = session.metadata?.checkout_id;
+      if (checkoutId) {
+        await completeCheckout(checkoutId);
+      } else if (session.id) {
+        const rows = await sql<{ id: string }>(
+          "select id from checkout_sessions where stripe_session_id = $1",
+          [session.id],
+        );
+        if (rows[0]) await completeCheckout(rows[0].id);
+      }
     }
   }
 

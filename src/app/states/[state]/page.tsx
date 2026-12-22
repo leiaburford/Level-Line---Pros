@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ContractorCard } from "@/components/ContractorCard";
 import { getContractorsByState } from "@/lib/contractors";
 import { formatCostRange } from "@/lib/format";
+import { jsonLdScript } from "@/lib/jsonld";
 import { getStateGuide, STATE_GUIDES } from "@/lib/regions";
 
 export function generateStaticParams() {
@@ -35,7 +36,7 @@ export default async function StatePage({ params }: { params: Promise<{ state: s
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(jsonLd) }} />
       <p className="text-sm uppercase tracking-wide text-muted">{guide.region}</p>
       <h1 className="mt-2 font-serif text-4xl text-slate">{guide.state} foundation & waterproofing guide</h1>
       <p className="mt-3 max-w-3xl text-muted">{guide.summary}</p>

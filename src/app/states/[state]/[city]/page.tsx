@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { ContractorCard } from "@/components/ContractorCard";
 import { getContractorsByCity } from "@/lib/contractors";
 import { formatCostRange } from "@/lib/format";
+import { jsonLdScript } from "@/lib/jsonld";
 import { getCityGuide, getStateGuide, STATE_GUIDES } from "@/lib/regions";
 
 export async function generateMetadata({
@@ -45,7 +46,7 @@ export default async function CityPage({
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(jsonLd) }} />
       <p className="text-sm text-muted">
         {state.state} · {city.zips.join(", ")}
       </p>

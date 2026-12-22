@@ -87,5 +87,5 @@ export function sameOriginOk(request: Request): boolean {
   if (site === "same-origin" || site === "none") return true;
   if (site) return false;
   const origin = request.headers.get("origin");
-  return Boolean(origin);
+  return Boolean(origin) && origin !== "null";
 }
