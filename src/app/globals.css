@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+:root {
+  --slate: #1b2430;
+  --slate-deep: #121820;
+  --copper: #c56a2d;
+  --copper-dark: #9a4e1c;
+  --amber: #d0893a;
+  --sand: #f6f1ea;
+  --ink: #1f2933;
+  --muted: #5c6b7a;
+  --line: #e4ddd3;
+  --card: #ffffff;
+}
+
+@theme inline {
+  --color-slate: var(--slate);
+  --color-slate-deep: var(--slate-deep);
+  --color-copper: var(--copper);
+  --color-copper-dark: var(--copper-dark);
+  --color-amber: var(--amber);
+  --color-sand: var(--sand);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --font-sans: var(--font-source-sans);
+  --font-serif: var(--font-source-serif);
+}
+
+html,
+body {
+  background: var(--sand);
+  color: var(--ink);
+}
+
+body {
+  font-family: var(--font-source-sans), "Segoe UI", sans-serif;
+}
+
+h1,
+h2,
+h3,
+.font-serif {
+  font-family: var(--font-source-serif), Georgia, serif;
+}
+
+input,
+select,
+textarea {
+  color: var(--ink);
+  background: #fff;
+}

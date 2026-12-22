@@ -1,0 +1,13 @@
+alter table contractors alter column zip drop not null;
+alter table contractors alter column phone drop not null;
+alter table contractors alter column email drop not null;
+alter table contractors alter column cost_min drop not null;
+alter table contractors alter column cost_max drop not null;
+alter table contractors alter column warranty_years drop not null;
+alter table contractors alter column licensed drop not null;
+alter table contractors alter column licensed drop default;
+alter table contractors alter column insured drop not null;
+alter table contractors alter column insured drop default;
+alter table contractors alter column years_in_business drop not null;
+alter table contractors alter column years_in_business drop default;
+alter table contractors alter column sample set default false;
