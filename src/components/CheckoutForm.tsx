@@ -38,7 +38,7 @@ export function CheckoutForm({ defaultTier = "featured" }: { defaultTier?: strin
     <form onSubmit={onSubmit} className="rounded-xl border border-line bg-white p-5 shadow-sm">
       <h2 className="font-serif text-2xl text-slate">Upgrade a listing</h2>
       <p className="mt-1 text-sm text-muted">
-        Use a sample slug such as <code>capitol-crawlspace-austin</code> to try the flow. If Stripe keys
+        Use a listing slug such as <code>rs-foundations-fort-worth</code> to try the flow. If Stripe keys
         are not configured, checkout continues in preview mode.
       </p>
       <div className="mt-4 grid gap-3">

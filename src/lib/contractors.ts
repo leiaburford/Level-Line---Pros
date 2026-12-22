@@ -1,5 +1,5 @@
 import { sql } from "./db";
-import { asStringArray } from "./format";
+import { asStringArray, nullableBoolean, nullableNumber } from "./format";
 import type { Contractor, DirectoryFilters, Lead } from "./types";
 
 type ContractorRow = Omit<Contractor, "specialties" | "problem_types" | "rating"> & {
@@ -13,12 +13,14 @@ function mapContractor(row: ContractorRow): Contractor {
     ...row,
     specialties: asStringArray(row.specialties),
     problem_types: asStringArray(row.problem_types),
-    rating: row.rating == null ? null : Number(row.rating),
-    cost_min: Number(row.cost_min),
-    cost_max: Number(row.cost_max),
-    warranty_years: Number(row.warranty_years),
-    review_count: Number(row.review_count),
-    years_in_business: Number(row.years_in_business),
+    rating: nullableNumber(row.rating),
+    cost_min: nullableNumber(row.cost_min),
+    cost_max: nullableNumber(row.cost_max),
+    warranty_years: nullableNumber(row.warranty_years),
+    licensed: nullableBoolean(row.licensed),
+    insured: nullableBoolean(row.insured),
+    review_count: Number(row.review_count ?? 0),
+    years_in_business: nullableNumber(row.years_in_business),
   };
 }
 

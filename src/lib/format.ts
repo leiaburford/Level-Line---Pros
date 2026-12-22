@@ -6,8 +6,24 @@ export function formatMoney(value: number): string {
   }).format(value);
 }
 
-export function formatCostRange(min: number, max: number): string {
-  return `${formatMoney(min)}–${formatMoney(max)}`;
+export function formatCostRange(min: number | null | undefined, max: number | null | undefined): string {
+  if (min == null && max == null) return "Contact for quote";
+  if (min != null && max != null) return `${formatMoney(min)}–${formatMoney(max)}`;
+  if (min != null) return `From ${formatMoney(min)}`;
+  return `Up to ${formatMoney(max as number)}`;
+}
+
+export function nullableNumber(value: unknown): number | null {
+  if (value == null || value === "") return null;
+  const number = Number(value);
+  return Number.isFinite(number) ? number : null;
+}
+
+export function nullableBoolean(value: unknown): boolean | null {
+  if (value == null || value === "") return null;
+  if (value === true || value === "true" || value === "t") return true;
+  if (value === false || value === "false" || value === "f") return false;
+  return null;
 }
 
 export function slugify(value: string): string {

@@ -1,18 +1,37 @@
 export const SPECIALTIES = [
+  "Foundation Repair",
+  "Foundation Crack Repair",
   "Slab Piering",
+  "Push Piers",
+  "Helical Piers",
+  "Foundation Piers",
   "Helical/Push Piers",
+  "Pier & Beam Repair",
+  "House Leveling",
+  "Concrete Leveling",
   "Mudjacking/PolyLevel",
   "Basement Waterproofing",
+  "Crawl Space Repair",
   "Crawlspace Encapsulation",
   "French Drains",
+  "Drainage",
+  "Bowed Wall Repair",
 ] as const;
 
 export const PROBLEM_TYPES = [
   "Cracked Slab",
-  "Bowing Walls",
-  "Wet Basement",
+  "Foundation Cracks",
   "Uneven Floors",
+  "Sagging Floors",
+  "Settled Foundation",
+  "Settled Driveway",
+  "Settled Concrete",
+  "Bowing Walls",
+  "Bowed Walls",
+  "Wet Basement",
+  "Basement Water",
   "Crawlspace Moisture",
+  "Drainage Problems",
 ] as const;
 
 export type Specialty = (typeof SPECIALTIES)[number];
@@ -25,23 +44,23 @@ export type Contractor = {
   city: string;
   state: string;
   state_code: string;
-  zip: string;
-  phone: string;
+  zip: string | null;
+  phone: string | null;
   website: string | null;
-  email: string;
+  email: string | null;
   specialties: string[];
   problem_types: string[];
-  cost_min: number;
-  cost_max: number;
-  warranty_years: number;
-  licensed: boolean;
-  insured: boolean;
+  cost_min: number | null;
+  cost_max: number | null;
+  warranty_years: number | null;
+  licensed: boolean | null;
+  insured: boolean | null;
   verified: boolean;
   featured: boolean;
   exclusive_city_sponsor: boolean;
   rating: number | null;
   review_count: number;
-  years_in_business: number;
+  years_in_business: number | null;
   about: string;
   sample: boolean;
 };

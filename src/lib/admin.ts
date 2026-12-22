@@ -64,6 +64,7 @@ export async function upsertContractorFromCsv(row: Record<string, string>): Prom
       featured = excluded.featured,
       exclusive_city_sponsor = excluded.exclusive_city_sponsor,
       about = excluded.about,
+      sample = excluded.sample,
       updated_at = now()`,
     [
       slug,
@@ -71,27 +72,47 @@ export async function upsertContractorFromCsv(row: Record<string, string>): Prom
       city,
       state,
       stateCode,
-      row.zip?.trim() || "00000",
-      row.phone?.trim() || "(555) 010-0000",
-      row.website?.trim() || null,
-      row.email?.trim() || `hello@${slug}.example`,
+      blankToNull(row.zip),
+      blankToNull(row.phone),
+      blankToNull(row.website),
+      blankToNull(row.email),
       JSON.stringify(specialties),
       JSON.stringify(problems),
-      Number(row.cost_min || 3000),
-      Number(row.cost_max || 15000),
-      Number(row.warranty_years || 10),
-      row.licensed !== "false",
-      row.insured !== "false",
+      blankNumber(row.cost_min),
+      blankNumber(row.cost_max),
+      blankNumber(row.warranty_years),
+      blankBoolean(row.licensed),
+      blankBoolean(row.insured),
       row.verified === "true",
       row.featured === "true",
       row.exclusive_city_sponsor === "true",
-      row.rating ? Number(row.rating) : null,
-      Number(row.review_count || 0),
-      Number(row.years_in_business || 1),
+      blankNumber(row.rating),
+      blankNumber(row.review_count) ?? 0,
+      blankNumber(row.years_in_business),
       row.about?.trim() || "Imported listing.",
       row.sample === "true",
     ],
   );
+}
+
+function blankToNull(value: string | undefined): string | null {
+  const text = value?.trim() ?? "";
+  return text === "" ? null : text;
+}
+
+function blankNumber(value: string | undefined): number | null {
+  const text = value?.trim() ?? "";
+  if (!text) return null;
+  const number = Number(text);
+  return Number.isFinite(number) ? number : null;
+}
+
+function blankBoolean(value: string | undefined): boolean | null {
+  const text = value?.trim().toLowerCase() ?? "";
+  if (!text) return null;
+  if (text === "true") return true;
+  if (text === "false") return false;
+  return null;
 }
 
 export function parseCsv(text: string): Record<string, string>[] {

@@ -25,4 +25,4 @@ Admin is token-protected. Set `LEVELLINE_ADMIN_TOKEN` or use the local developme
 - `STRIPE_SECRET_KEY` — enables live Stripe Checkout
 - `STRIPE_WEBHOOK_SECRET` — verifies Stripe webhooks at `/api/stripe/webhook`
 
-Sample contractor listings are fictional and labeled in the UI.
+Verified contractor listings are stored in `data/verified-listings.csv`. Blank cost, email, warranty, license, insurance, phone, or ZIP values stay empty instead of using placeholder defaults.

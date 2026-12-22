@@ -66,7 +66,7 @@ export default async function CityPage({
         </div>
       </div>
       <h2 className="mt-10 font-serif text-3xl text-slate">Local contractors</h2>
-      <p className="mt-2 text-sm text-muted">Sample listings in this city are fictional and labeled.</p>
+      <p className="mt-2 text-sm text-muted">Listings in this city come from the LevelLine Pros directory.</p>
       <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {contractors.map((contractor) => (
           <ContractorCard key={contractor.slug} contractor={contractor} />

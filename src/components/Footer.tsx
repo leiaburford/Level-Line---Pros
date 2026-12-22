@@ -36,8 +36,7 @@ export function Footer() {
             </Link>
           </div>
           <p className="mt-4 text-xs text-white/55">
-            Sample listings are fictional and labeled. Inspection requests go to the selected contractor
-            record only — no broker resale.
+            Inspection requests go to the selected contractor record only — no broker resale.
           </p>
         </div>
       </div>

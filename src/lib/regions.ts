@@ -63,7 +63,9 @@ export const STATE_GUIDES: StateGuide[] = [
       city("Houston", "Texas", "TX", ["77002", "77007"], "Gulf Coast clay over a high water table.", "Seasonal saturation plus clay movement can combine settlement with moisture at the slab edge.", 4200, 24000, ["Cracked Slab", "Wet Basement", "Uneven Floors"]),
       city("Austin", "Texas", "TX", ["78701", "78704"], "Limestone shelves mixed with expansive clay pockets.", "Hillside lots and mixed soils often produce differential settlement rather than uniform drop.", 2800, 16000, ["Uneven Floors", "Cracked Slab", "Crawlspace Moisture"]),
       city("San Antonio", "Texas", "TX", ["78205", "78212"], "Expansive clay and drought-prone soils.", "Long dry spells followed by heavy rain are a classic trigger for new slab cracks.", 3800, 19800, ["Cracked Slab", "Uneven Floors"]),
-      city("Fort Worth", "Texas", "TX", ["76102"], "Clay prairie soils similar to Dallas.", "Watch brick veneer cracks and interior floor slope on 1970s–1990s slabs.", 4000, 18000, ["Cracked Slab", "Uneven Floors"]),
+      city("Fort Worth", "Texas", "TX", ["76102", "76112"], "Clay prairie soils similar to Dallas.", "Watch brick veneer cracks and interior floor slope on 1970s–1990s slabs.", 4000, 18000, ["Cracked Slab", "Uneven Floors"]),
+      city("Arlington", "Texas", "TX", ["76011"], "Dallas-Fort Worth clay prairie soils.", "Look for slab cracks, sloping floors, and settled driveways after dry summers.", 4000, 18000, ["Cracked Slab", "Uneven Floors"]),
+      city("Deer Park", "Texas", "TX", ["77536"], "Gulf Coast clay over a high water table.", "Seasonal saturation plus clay movement can combine settlement with moisture at the slab edge.", 4200, 24000, ["Cracked Slab", "Uneven Floors"]),
     ],
   },
   {
@@ -92,6 +94,7 @@ export const STATE_GUIDES: StateGuide[] = [
     cities: [
       city("Wichita", "Kansas", "KS", ["67202"], "South-central Kansas clay.", "Drought cycles drop exterior grades and open slab joints.", 3600, 15800, ["Uneven Floors", "Cracked Slab"]),
       city("Overland Park", "Kansas", "KS", ["66204"], "Kansas City metro clay with many walk-out basements.", "Hydrostatic pressure and settled driveways are common paired issues.", 3800, 17400, ["Wet Basement", "Uneven Floors"]),
+      city("Kansas City", "Kansas", "KS", ["66111"], "Kansas City metro clay with many full basements.", "Bowing walls, wet basements, and settlement often appear together after wet springs.", 3800, 18000, ["Basement Water", "Bowed Walls", "Foundation Cracks"]),
     ],
   },
   {
@@ -104,8 +107,9 @@ export const STATE_GUIDES: StateGuide[] = [
     costMin: 4800,
     costMax: 28000,
     cities: [
-      city("Kansas City", "Missouri", "MO", ["64106", "64111"], "Clay hills and older basements.", "Bowing walls and wet cove joints often appear together after wet springs.", 5200, 28000, ["Wet Basement", "Bowing Walls", "Cracked Slab"]),
-      city("St. Louis", "Missouri", "MO", ["63101"], "Clay and urban fill under brick housing.", "Settlement, wall movement, and basement seepage are the usual inspection findings.", 5000, 24500, ["Uneven Floors", "Wet Basement", "Bowing Walls"]),
+      city("Kansas City", "Missouri", "MO", ["64106", "64111", "64116"], "Clay hills and older basements.", "Bowing walls and wet cove joints often appear together after wet springs.", 5200, 28000, ["Wet Basement", "Bowing Walls", "Cracked Slab"]),
+      city("Raytown", "Missouri", "MO", ["64133"], "Kansas City metro clay and older basements.", "Bowing walls, wet basements, and settlement often appear together after wet springs.", 5200, 28000, ["Basement Water", "Bowed Walls", "Foundation Cracks"]),
+      city("St. Louis", "Missouri", "MO", ["63101", "63102", "63127", "63129"], "Clay and urban fill under brick housing.", "Settlement, wall movement, and basement seepage are the usual inspection findings.", 5000, 24500, ["Uneven Floors", "Wet Basement", "Bowing Walls"]),
     ],
   },
   {
@@ -132,7 +136,8 @@ export const STATE_GUIDES: StateGuide[] = [
     costMin: 4000,
     costMax: 20000,
     cities: [
-      city("Indianapolis", "Indiana", "IN", ["46204"], "Clay and glacial soils.", "Look for cove-joint seepage and sloping floors over additions.", 4400, 19800, ["Cracked Slab", "Wet Basement"]),
+      city("Indianapolis", "Indiana", "IN", ["46202", "46204", "46254"], "Clay and glacial soils.", "Look for cove-joint seepage and sloping floors over additions.", 4400, 19800, ["Cracked Slab", "Wet Basement"]),
+      city("Greenwood", "Indiana", "IN", ["46143"], "Central Indiana clay and glacial soils.", "Look for foundation cracks, wet basements, and damp crawlspaces after wet seasons.", 4000, 20000, ["Foundation Cracks", "Basement Water", "Crawlspace Moisture"]),
     ],
   },
   {
@@ -145,7 +150,10 @@ export const STATE_GUIDES: StateGuide[] = [
     costMin: 4400,
     costMax: 25500,
     cities: [
-      city("Columbus", "Ohio", "OH", ["43215"], "Clay soils and mixed basement/crawlspace stock.", "Wet basements and humid crawlspaces peak after snowmelt.", 4600, 22000, ["Wet Basement", "Crawlspace Moisture", "Bowing Walls"]),
+      city("Columbus", "Ohio", "OH", ["43207", "43215"], "Clay soils and mixed basement/crawlspace stock.", "Wet basements and humid crawlspaces peak after snowmelt.", 4600, 22000, ["Wet Basement", "Crawlspace Moisture", "Bowing Walls"]),
+      city("Hilliard", "Ohio", "OH", ["43026"], "Columbus-area clay soils.", "Wet basements and foundation cracks peak after snowmelt.", 4600, 22000, ["Basement Water", "Foundation Cracks"]),
+      city("Reynoldsburg", "Ohio", "OH", ["43068"], "Columbus-area clay soils.", "Wet basements and foundation cracks peak after snowmelt.", 4600, 22000, ["Basement Water", "Foundation Cracks"]),
+      city("Obetz", "Ohio", "OH", ["43207"], "Columbus-area clay soils.", "Wet basements and foundation cracks peak after snowmelt.", 4600, 22000, ["Basement Water", "Foundation Cracks"]),
       city("Cleveland", "Ohio", "OH", ["44113"], "Lake-effect moisture and older masonry basements.", "Wall seepage and settlement on fill lots are frequent inspection notes.", 5100, 25500, ["Wet Basement", "Bowing Walls", "Uneven Floors"]),
     ],
   },
@@ -172,7 +180,9 @@ export const STATE_GUIDES: StateGuide[] = [
     costMin: 3000,
     costMax: 17000,
     cities: [
-      city("Atlanta", "Georgia", "GA", ["30303", "30308"], "Red clay and vented crawlspaces.", "Musty crawlspaces, sagging floors, and clay-related settlement are the usual findings.", 3100, 16800, ["Crawlspace Moisture", "Uneven Floors", "Cracked Slab"]),
+      city("Atlanta", "Georgia", "GA", ["30303", "30308", "30345"], "Red clay and vented crawlspaces.", "Musty crawlspaces, sagging floors, and clay-related settlement are the usual findings.", 3100, 16800, ["Crawlspace Moisture", "Uneven Floors", "Cracked Slab"]),
+      city("Marietta", "Georgia", "GA", ["30008"], "Atlanta-area red clay.", "Foundation cracks, settlement, and uneven floors are common inspection findings.", 3100, 16800, ["Foundation Cracks", "Settled Foundation", "Uneven Floors"]),
+      city("Alpharetta", "Georgia", "GA", ["30004"], "Atlanta-area red clay.", "Foundation cracks, settlement, and bowed walls are common inspection findings.", 3100, 16800, ["Foundation Cracks", "Settled Foundation", "Bowed Walls"]),
     ],
   },
   {
@@ -185,7 +195,9 @@ export const STATE_GUIDES: StateGuide[] = [
     costMin: 3200,
     costMax: 17500,
     cities: [
-      city("Charlotte", "North Carolina", "NC", ["28202"], "Piedmont clay.", "Uneven floors over crawlspaces and moisture staining on joists are common.", 3600, 17500, ["Uneven Floors", "Crawlspace Moisture"]),
+      city("Charlotte", "North Carolina", "NC", ["28202", "28212"], "Piedmont clay.", "Uneven floors over crawlspaces and moisture staining on joists are common.", 3600, 17500, ["Uneven Floors", "Crawlspace Moisture"]),
+      city("Matthews", "North Carolina", "NC", ["28105"], "Charlotte-area Piedmont clay.", "Foundation cracks, crawlspace moisture, and uneven floors are common.", 3600, 17500, ["Foundation Cracks", "Crawlspace Moisture", "Uneven Floors"]),
+      city("Concord", "North Carolina", "NC", ["28027"], "Charlotte-area Piedmont clay.", "Foundation cracks, crawlspace moisture, and settled concrete are common.", 3600, 17500, ["Foundation Cracks", "Crawlspace Moisture", "Settled Concrete"]),
       city("Raleigh", "North Carolina", "NC", ["27601"], "Clay and sandy clay loams.", "Crawlspace humidity and occasional slab cracks after site grading changes.", 3300, 15400, ["Crawlspace Moisture", "Cracked Slab"]),
     ],
   },
@@ -199,7 +211,9 @@ export const STATE_GUIDES: StateGuide[] = [
     costMin: 3400,
     costMax: 19000,
     cities: [
-      city("Nashville", "Tennessee", "TN", ["37203"], "Limestone and clay on sloping lots.", "Drainage toward the foundation plus clay movement is a frequent pair.", 3900, 18800, ["Uneven Floors", "Crawlspace Moisture", "Wet Basement"]),
+      city("Nashville", "Tennessee", "TN", ["37203", "37238"], "Limestone and clay on sloping lots.", "Drainage toward the foundation plus clay movement is a frequent pair.", 3900, 18800, ["Uneven Floors", "Crawlspace Moisture", "Wet Basement"]),
+      city("Mt. Juliet", "Tennessee", "TN", ["37122"], "Nashville-area limestone and clay.", "Uneven floors, bowed walls, and foundation cracks are common inspection findings.", 3900, 18800, ["Uneven Floors", "Bowed Walls", "Foundation Cracks"]),
+      city("Murfreesboro", "Tennessee", "TN", ["37129"], "Nashville-area limestone and clay.", "Settlement, uneven floors, and foundation cracks are common inspection findings.", 3900, 18800, ["Settled Foundation", "Uneven Floors", "Foundation Cracks"]),
       city("Memphis", "Tennessee", "TN", ["38103"], "Alluvial soils and high humidity.", "Moisture and slab settlement are more common than deep basement issues.", 3500, 14900, ["Cracked Slab", "Crawlspace Moisture"]),
     ],
   },
@@ -253,7 +267,9 @@ export const STATE_GUIDES: StateGuide[] = [
     costMin: 3100,
     costMax: 23200,
     cities: [
-      city("Richmond", "Virginia", "VA", ["23219"], "Clay soils and older basements.", "Seepage, wall movement, and settlement often appear on the same inspection.", 4800, 23200, ["Wet Basement", "Bowing Walls", "Uneven Floors"]),
+      city("Richmond", "Virginia", "VA", ["23219", "23230"], "Clay soils and older basements.", "Seepage, wall movement, and settlement often appear on the same inspection.", 4800, 23200, ["Wet Basement", "Bowing Walls", "Uneven Floors"]),
+      city("Ashland", "Virginia", "VA", ["23005"], "Richmond-area clay soils.", "Foundation cracks, basement water, and crawlspace moisture are common.", 4800, 23200, ["Foundation Cracks", "Basement Water", "Crawlspace Moisture"]),
+      city("Fredericksburg", "Virginia", "VA", ["22407"], "Northern Virginia clay and mixed basement/crawlspace stock.", "Basement water, foundation cracks, and crawlspace moisture are common.", 3100, 23200, ["Basement Water", "Foundation Cracks", "Crawlspace Moisture"]),
       city("Virginia Beach", "Virginia", "VA", ["23451"], "Coastal high water table.", "Crawlspace moisture is the dominant issue even on newer homes.", 3100, 12900, ["Crawlspace Moisture", "Uneven Floors"]),
     ],
   },

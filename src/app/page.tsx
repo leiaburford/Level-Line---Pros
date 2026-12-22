@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { ContractorCard } from "@/components/ContractorCard";
 import { SearchForm } from "@/components/SearchForm";
-import { getFeaturedContractors } from "@/lib/contractors";
+import { getFeaturedContractors, listContractors } from "@/lib/contractors";
 import { formatCostRange } from "@/lib/format";
 import { STATE_GUIDES } from "@/lib/regions";
 import { PROBLEM_TYPES } from "@/lib/types";
 
 export default async function HomePage() {
   const featured = await getFeaturedContractors(6);
+  const listed = featured.length > 0 ? featured : (await listContractors()).slice(0, 6);
   const costStrip = STATE_GUIDES.slice(0, 6);
 
   return (
@@ -58,17 +59,19 @@ export default async function HomePage() {
       <section className="bg-white py-10">
         <div className="mx-auto max-w-6xl px-4">
           <div className="flex items-end justify-between gap-4">
-            <h2 className="font-serif text-3xl text-slate">Featured contractors</h2>
-            <Link href="/directory?featured=1" className="text-sm text-copper">
-              View all featured
+            <h2 className="font-serif text-3xl text-slate">
+              {featured.length > 0 ? "Featured contractors" : "Listed contractors"}
+            </h2>
+            <Link href={featured.length > 0 ? "/directory?featured=1" : "/directory"} className="text-sm text-copper">
+              {featured.length > 0 ? "View all featured" : "View the directory"}
             </Link>
           </div>
           <p className="mt-2 text-sm text-muted">
-            Sample listings are fictional and labeled. They show how verified, featured, and city-sponsor
-            profiles appear in the directory.
+            Compare local foundation repair and waterproofing companies, then request an inspection on the
+            contractor profile.
           </p>
           <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {featured.map((contractor) => (
+            {listed.map((contractor) => (
               <ContractorCard key={contractor.slug} contractor={contractor} />
             ))}
           </div>

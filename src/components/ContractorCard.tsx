@@ -23,7 +23,8 @@ export function ContractorCard({ contractor }: { contractor: Contractor }) {
         <Link href={`/contractors/${contractor.slug}`}>{contractor.name}</Link>
       </h3>
       <p className="mt-1 text-sm text-muted">
-        {contractor.city}, {contractor.state_code} {contractor.zip}
+        {contractor.city}, {contractor.state_code}
+        {contractor.zip ? ` ${contractor.zip}` : ""}
       </p>
       <p className="mt-3 text-sm">{contractor.specialties.join(" · ")}</p>
       <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
@@ -31,14 +32,16 @@ export function ContractorCard({ contractor }: { contractor: Contractor }) {
           <dt className="text-muted">Typical project</dt>
           <dd className="font-medium">{formatCostRange(contractor.cost_min, contractor.cost_max)}</dd>
         </div>
-        <div>
-          <dt className="text-muted">Warranty</dt>
-          <dd className="font-medium">{contractor.warranty_years} years</dd>
-        </div>
+        {contractor.warranty_years != null ? (
+          <div>
+            <dt className="text-muted">Warranty</dt>
+            <dd className="font-medium">{contractor.warranty_years} years</dd>
+          </div>
+        ) : null}
       </dl>
       <div className="mt-4 flex flex-wrap gap-2 text-xs text-muted">
-        {contractor.licensed ? <span>Licensed</span> : null}
-        {contractor.insured ? <span>Insured</span> : null}
+        {contractor.licensed === true ? <span>Licensed</span> : null}
+        {contractor.insured === true ? <span>Insured</span> : null}
         {contractor.rating ? <span>{contractor.rating.toFixed(1)} rating</span> : null}
       </div>
       <Link

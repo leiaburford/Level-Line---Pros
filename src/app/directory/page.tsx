@@ -36,8 +36,8 @@ export default async function DirectoryPage({ searchParams }: { searchParams: Se
     <div className="mx-auto max-w-6xl px-4 py-10">
       <h1 className="font-serif text-4xl text-slate">Contractor directory</h1>
       <p className="mt-2 max-w-2xl text-muted">
-        Filter sample and live listings by state, city, service, warranty, and verification status. Every
-        sample profile is labeled.
+        Filter listings by state, city, service, warranty, and verification status. Blank prices show as
+        contact for quote.
       </p>
       <div className="mt-6">
         <SearchForm defaultQuery={filters.q} defaultProblem={filters.problem} />
