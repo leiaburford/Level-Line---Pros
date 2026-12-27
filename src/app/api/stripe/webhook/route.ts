@@ -1,4 +1,9 @@
-import { completeCheckout, getStripe } from "@/lib/billing";
+import {
+  completeCheckout,
+  downgradeCanceledSubscription,
+  getStripe,
+  rememberSubscriptionId,
+} from "@/lib/billing";
 import { sql } from "@/lib/db";
 
 export async function POST(request: Request) {
@@ -26,15 +31,34 @@ export async function POST(request: Request) {
     const paid = session.status === "complete" && session.payment_status === "paid";
     if (paid) {
       const checkoutId = session.metadata?.checkout_id;
+      const subscriptionId =
+        typeof session.subscription === "string" ? session.subscription : session.subscription?.id;
       if (checkoutId) {
+        if (subscriptionId) await rememberSubscriptionId(checkoutId, subscriptionId);
         await completeCheckout(checkoutId);
       } else if (session.id) {
         const rows = await sql<{ id: string }>(
           "select id from checkout_sessions where stripe_session_id = $1",
           [session.id],
         );
-        if (rows[0]) await completeCheckout(rows[0].id);
+        if (rows[0]) {
+          if (subscriptionId) await rememberSubscriptionId(rows[0].id, subscriptionId);
+          await completeCheckout(rows[0].id);
+        }
       }
+    }
+  }
+
+  if (event.type === "customer.subscription.deleted" || event.type === "customer.subscription.updated") {
+    const subscription = event.data.object;
+    const status = event.type === "customer.subscription.deleted" ? "deleted" : subscription.status;
+    if (status === "deleted" || status === "canceled" || status === "unpaid" || status === "past_due") {
+      await downgradeCanceledSubscription({
+        subscriptionId: subscription.id,
+        status,
+        checkoutId: subscription.metadata?.checkout_id,
+        contractorSlug: subscription.metadata?.contractor_slug,
+      });
     }
   }
 
