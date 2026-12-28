@@ -10,6 +10,7 @@ export default async function sitemap() {
   return [
     { url: `${base}/`, changeFrequency: "weekly" as const, priority: 1 },
     { url: `${base}/directory`, changeFrequency: "daily" as const, priority: 0.9 },
+    { url: `${base}/about`, changeFrequency: "monthly" as const, priority: 0.5 },
     { url: `${base}/for-contractors`, changeFrequency: "monthly" as const, priority: 0.6 },
     ...STATE_GUIDES.map((state) => ({
       url: `${base}/states/${state.slug}`,

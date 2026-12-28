@@ -17,6 +17,9 @@ export function Footer() {
             <Link href="/directory" className="text-white/80 hover:text-white">
               Browse contractors
             </Link>
+            <Link href="/about" className="text-white/80 hover:text-white">
+              About LevelLine Pros
+            </Link>
             <Link href="/states/tx" className="text-white/80 hover:text-white">
               Texas soil & cost notes
             </Link>

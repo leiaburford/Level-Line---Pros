@@ -1,6 +1,6 @@
 # LevelLine Pros
 
-Independent foundation repair and basement waterproofing contractor directory.
+Independent foundation repair and basement waterproofing contractor directory. Brand icons live in `src/app/favicon.ico`, `src/app/icon.png`, and `src/app/apple-icon.png`; regenerate them with `python3 scripts/generate-icons.py`.
 
 Homeowners can compare local specialists, regional soil and water-table notes, and typical cost ranges, then request a free inspection on a contractor profile. The brand is faceless: LevelLine Pros.
 

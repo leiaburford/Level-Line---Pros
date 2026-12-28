@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="LevelLine Pros">
+  <rect width="512" height="512" fill="#121820"/>
+  <rect x="118" y="168" width="44" height="196" rx="8" fill="#c56a2d"/>
+  <rect x="350" y="168" width="44" height="196" rx="8" fill="#c56a2d"/>
+  <rect x="78" y="214" width="356" height="64" rx="16" fill="#c56a2d"/>
+  <rect x="188" y="228" width="136" height="36" rx="18" fill="#121820"/>
+  <circle cx="256" cy="246" r="13" fill="#d0893a"/>
+  <rect x="96" y="372" width="320" height="40" rx="8" fill="#f6f1ea"/>
+</svg>
