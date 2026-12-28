@@ -3,16 +3,23 @@ import { ContractorCard } from "@/components/ContractorCard";
 import { SearchForm } from "@/components/SearchForm";
 import { getFeaturedContractors, listContractors } from "@/lib/contractors";
 import { formatCostRange } from "@/lib/format";
+import { homepageJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { STATE_GUIDES } from "@/lib/regions";
+import { getSiteUrl } from "@/lib/site";
 import { PROBLEM_TYPES } from "@/lib/types";
 
 export default async function HomePage() {
   const featured = await getFeaturedContractors(6);
   const listed = featured.length > 0 ? featured : (await listContractors()).slice(0, 6);
   const costStrip = STATE_GUIDES.slice(0, 6);
+  const siteUrl = (await getSiteUrl()) || "https://levellinepros.com";
 
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdScript(homepageJsonLd(siteUrl)) }}
+      />
       <section className="bg-slate-deep text-white">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-14 md:grid-cols-[1.2fr_0.8fr] md:items-center">
           <div>

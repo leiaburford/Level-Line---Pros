@@ -28,6 +28,10 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     description:
       "Compare local foundation repair, piering, slab leveling, crawlspace encapsulation, and basement waterproofing contractors. Request a free inspection with no broker spam.",
+    applicationName: "LevelLine Pros",
+    authors: [{ name: "LevelLine Pros" }],
+    creator: "LevelLine Pros",
+    publisher: "LevelLine Pros",
   };
 }
 

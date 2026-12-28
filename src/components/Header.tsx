@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 export function Header() {
@@ -5,9 +6,14 @@ export function Header() {
     <header className="border-b border-white/10 bg-slate-deep text-white">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4">
         <Link href="/" className="flex items-center gap-3 text-white">
-          <span className="flex h-10 w-10 items-center justify-center rounded-md bg-copper text-lg font-semibold text-white">
-            LL
-          </span>
+          <Image
+            src="/icon-192.png"
+            alt=""
+            width={40}
+            height={40}
+            preload
+            className="h-10 w-10 rounded-md"
+          />
           <span>
             <span className="block font-serif text-xl leading-none">LevelLine Pros</span>
             <span className="text-xs tracking-wide text-white/70">Foundation & waterproofing directory</span>
