@@ -4,6 +4,7 @@ import { getContractorsByCity } from "@/lib/contractors";
 import { formatCostRange } from "@/lib/format";
 import { jsonLdScript } from "@/lib/jsonld";
 import { getCityGuide, getStateGuide, STATE_GUIDES } from "@/lib/regions";
+import { cityMetadata, pageMetadata } from "@/lib/seo-metadata";
 
 export async function generateMetadata({
   params,
@@ -12,11 +13,13 @@ export async function generateMetadata({
 }) {
   const { state: stateSlug, city: citySlug } = await params;
   const city = getCityGuide(stateSlug, citySlug);
-  if (!city) return { title: "City guide" };
-  return {
-    title: `${city.city}, ${city.stateCode} foundation repair`,
-    description: city.riskNotes,
-  };
+  if (!city) {
+    return pageMetadata(`/states/${stateSlug}`, {
+      title: "City guide",
+      description: "Foundation repair and waterproofing guides by city.",
+    });
+  }
+  return cityMetadata(stateSlug, city);
 }
 
 export function generateStaticParams() {

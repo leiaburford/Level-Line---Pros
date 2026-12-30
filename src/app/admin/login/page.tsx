@@ -1,6 +1,13 @@
 import { AdminLoginForm } from "@/components/AdminLoginForm";
 import { adminConfigured, getAdminToken } from "@/lib/auth";
 
+export const metadata = {
+  title: "Admin login",
+  description: "Token-protected LevelLine Pros admin sign-in.",
+  robots: { index: false, follow: false },
+  alternates: { canonical: "/admin/login" },
+};
+
 export default async function AdminLoginPage() {
   const configured = await adminConfigured();
   const published = (process.env.CURSOR_APP_ID?.trim() ?? "") !== "";

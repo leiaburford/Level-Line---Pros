@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "About",
   description:
     "LevelLine Pros is an independent foundation-repair contractor directory. Compare local specialists, regional soil notes, and typical cost ranges.",
+  alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {

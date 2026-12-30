@@ -1,6 +1,13 @@
 import Link from "next/link";
 import { completePaidStripeCheckout, readCheckoutStatus, stripeConfigured } from "@/lib/billing";
 
+export const metadata = {
+  title: "Listing upgrade confirmation",
+  description: "Confirmation page for a LevelLine Pros contractor listing upgrade.",
+  alternates: { canonical: "/for-contractors/success" },
+  robots: { index: false, follow: false },
+};
+
 export default async function CheckoutSuccessPage({
   searchParams,
 }: {

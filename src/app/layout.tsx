@@ -21,13 +21,12 @@ export async function generateMetadata(): Promise<Metadata> {
   const siteUrl = await getSiteUrl();
   return {
     metadataBase: siteUrl ? new URL(siteUrl) : undefined,
-    alternates: { canonical: "/" },
     title: {
-      default: "LevelLine Pros | Foundation Repair & Basement Waterproofing Directory",
+      default: "Foundation Repair Directory | LevelLine Pros",
       template: "%s | LevelLine Pros",
     },
     description:
-      "Compare local foundation repair, piering, slab leveling, crawlspace encapsulation, and basement waterproofing contractors. Request a free inspection with no broker spam.",
+      "Compare local foundation repair and waterproofing contractors, regional cost ranges, and request a free inspection.",
     applicationName: "LevelLine Pros",
     authors: [{ name: "LevelLine Pros" }],
     creator: "LevelLine Pros",

@@ -2,6 +2,13 @@ import { sql } from "@/lib/db";
 import { TIERS, type TierId } from "@/lib/billing";
 import { SandboxPayButton } from "@/components/SandboxPayButton";
 
+export const metadata = {
+  title: "Listing checkout",
+  description: "Complete a LevelLine Pros featured or sponsor listing upgrade request.",
+  alternates: { canonical: "/for-contractors/checkout" },
+  robots: { index: false, follow: false },
+};
+
 export default async function SandboxCheckoutPage({
   searchParams,
 }: {
