@@ -5,6 +5,7 @@ import { getContractorsByState } from "@/lib/contractors";
 import { formatCostRange } from "@/lib/format";
 import { jsonLdScript } from "@/lib/jsonld";
 import { getStateGuide, STATE_GUIDES } from "@/lib/regions";
+import { pageMetadata, stateMetadata } from "@/lib/seo-metadata";
 
 export function generateStaticParams() {
   return STATE_GUIDES.map((state) => ({ state: state.slug }));
@@ -13,11 +14,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ state: string }> }) {
   const { state: slug } = await params;
   const guide = getStateGuide(slug);
-  if (!guide) return { title: "State guide" };
-  return {
-    title: `${guide.state} foundation repair contractors`,
-    description: guide.summary,
-  };
+  if (!guide) return pageMetadata("/states", { title: "State guide", description: "Foundation repair and waterproofing guides by state." });
+  return stateMetadata(guide);
 }
 
 export default async function StatePage({ params }: { params: Promise<{ state: string }> }) {

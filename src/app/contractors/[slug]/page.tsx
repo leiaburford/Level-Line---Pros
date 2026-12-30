@@ -3,15 +3,18 @@ import { LeadForm } from "@/components/LeadForm";
 import { getContractorBySlug } from "@/lib/contractors";
 import { formatCostRange } from "@/lib/format";
 import { jsonLdScript } from "@/lib/jsonld";
+import { contractorMetadata, pageMetadata } from "@/lib/seo-metadata";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const contractor = await getContractorBySlug(slug);
-  if (!contractor) return { title: "Contractor" };
-  return {
-    title: `${contractor.name} in ${contractor.city}, ${contractor.state_code}`,
-    description: contractor.about,
-  };
+  if (!contractor) {
+    return pageMetadata(`/contractors/${slug}`, {
+      title: "Contractor",
+      description: "Foundation repair contractor listing on LevelLine Pros.",
+    });
+  }
+  return contractorMetadata(contractor);
 }
 
 export default async function ContractorPage({ params }: { params: Promise<{ slug: string }> }) {

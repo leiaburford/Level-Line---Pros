@@ -2,12 +2,10 @@ import { ContractorCard } from "@/components/ContractorCard";
 import { SearchForm } from "@/components/SearchForm";
 import { listContractors } from "@/lib/contractors";
 import { STATE_GUIDES } from "@/lib/regions";
+import { DIRECTORY_METADATA, pageMetadata } from "@/lib/seo-metadata";
 import { SPECIALTIES } from "@/lib/types";
 
-export const metadata = {
-  title: "Contractor directory",
-  description: "Filter foundation repair and waterproofing contractors by state, city, service, warranty, and verification.",
-};
+export const metadata = pageMetadata("/directory", DIRECTORY_METADATA);
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 

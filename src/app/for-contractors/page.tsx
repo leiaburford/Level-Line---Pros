@@ -4,6 +4,7 @@ import { stripeConfigured } from "@/lib/billing";
 export const metadata = {
   title: "For contractors",
   description: "List your foundation repair company and upgrade to Featured or Exclusive City Sponsor.",
+  alternates: { canonical: "/for-contractors" },
 };
 
 export default async function ForContractorsPage({

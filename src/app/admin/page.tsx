@@ -6,7 +6,9 @@ import { listContractors, listLeads } from "@/lib/contractors";
 
 export const metadata = {
   title: "Admin",
+  description: "Token-protected LevelLine Pros admin dashboard.",
   robots: { index: false, follow: false },
+  alternates: { canonical: "/admin" },
 };
 
 export default async function AdminPage() {

@@ -8,6 +8,13 @@ import { STATE_GUIDES } from "@/lib/regions";
 import { getSiteUrl } from "@/lib/site";
 import { PROBLEM_TYPES } from "@/lib/types";
 
+export const metadata = {
+  title: { absolute: "Foundation Repair Directory | LevelLine Pros" },
+  description:
+    "Compare local foundation repair and waterproofing contractors, regional cost ranges, and request a free inspection.",
+  alternates: { canonical: "/" },
+};
+
 export default async function HomePage() {
   const featured = await getFeaturedContractors(6);
   const listed = featured.length > 0 ? featured : (await listContractors()).slice(0, 6);
