@@ -3,7 +3,9 @@ import { ContractorCard } from "@/components/ContractorCard";
 import { SearchForm } from "@/components/SearchForm";
 import { getFeaturedContractors, listContractors } from "@/lib/contractors";
 import { formatCostRange } from "@/lib/format";
+import { ContextualLinks } from "@/components/ContextualLinks";
 import { homepageJsonLd, jsonLdScript } from "@/lib/jsonld";
+import { getPageLinks } from "@/lib/ranking-content";
 import { STATE_GUIDES } from "@/lib/regions";
 import { getSiteUrl } from "@/lib/site";
 import { PROBLEM_TYPES } from "@/lib/types";
@@ -112,6 +114,10 @@ export default async function HomePage() {
             </Link>
           ))}
         </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pb-10">
+        <ContextualLinks links={getPageLinks("/")} />
       </section>
     </div>
   );
