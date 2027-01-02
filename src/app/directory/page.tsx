@@ -1,6 +1,8 @@
+import { ContextualLinks } from "@/components/ContextualLinks";
 import { ContractorCard } from "@/components/ContractorCard";
 import { SearchForm } from "@/components/SearchForm";
 import { listContractors } from "@/lib/contractors";
+import { getPageLinks } from "@/lib/ranking-content";
 import { STATE_GUIDES } from "@/lib/regions";
 import { DIRECTORY_METADATA, pageMetadata } from "@/lib/seo-metadata";
 import { SPECIALTIES } from "@/lib/types";
@@ -37,6 +39,7 @@ export default async function DirectoryPage({ searchParams }: { searchParams: Se
         Filter listings by state, city, service, warranty, and verification status. Blank prices show as
         contact for quote.
       </p>
+      <ContextualLinks links={getPageLinks("/directory")} />
       <div className="mt-6">
         <SearchForm defaultQuery={filters.q} defaultProblem={filters.problem} />
       </div>

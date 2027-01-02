@@ -25,24 +25,34 @@ const STATE_OVERRIDES: Record<string, PageCopy> = {
 
 const CITY_OVERRIDES: Record<string, PageCopy> = {
   "ga/alpharetta": {
-    title: "Foundation Repair in Alpharetta, GA | LevelLine Pros",
+    title: "Foundation Repair in Alpharetta, GA | Compare Pros",
     description:
-      "Need foundation repair in Alpharetta, GA? Find contractors for cracks, settlement, and other foundation problems. Compare free quotes from local pros.",
+      "Foundation repair in Alpharetta, GA for cracks, settlement, and wet basements. See what to check before hiring and compare quotes from local pros.",
   },
   "sc/charleston": {
-    title: "Basement Repair in Charleston, SC | LevelLine Pros",
+    title: "Foundation Repair Company in Charleston, SC",
     description:
-      "Need basement repair in Charleston, SC? Find contractors for waterproofing, crawl spaces, and foundation problems. Compare free quotes from local pros.",
+      "Find a foundation repair company in Charleston, SC for uneven floors, crawl space moisture, and waterproofing. Compare inspection findings and quotes.",
   },
   "tn/murfreesboro": {
-    title: "Foundation Repair in Murfreesboro, TN | LevelLine Pros",
+    title: "Foundation Repair Murfreesboro TN | Compare Contractors",
     description:
-      "Need foundation repair in Murfreesboro, TN? Find contractors for settlement, uneven floors, and foundation cracks. Compare free quotes from local pros.",
+      "Foundation repair in Murfreesboro, TN for settlement, cracks, and uneven floors. Learn what to ask during an inspection and compare contractor quotes.",
   },
   "il/chicago": {
-    title: "Basement Repair in Chicago, IL | LevelLine Pros",
+    title: "Concrete Foundation Repair in Chicago, IL",
     description:
-      "Find basement repair help in Chicago, IL for seepage, settled slabs, and foundation problems. Review local contractors and compare free quotes.",
+      "Concrete foundation repair in Chicago, IL for cracked or settled slabs and wet basements. Compare repair options, costs, and contractor quotes.",
+  },
+  "md/baltimore": {
+    title: "Foundation Repair Cost in Baltimore, MD | Compare Bids",
+    description:
+      "Compare foundation repair costs in Baltimore, MD for basement leaks, cracks, and bowing walls. See what estimates should include and request quotes.",
+  },
+  "tx/deer-park": {
+    title: "Foundation Leak Repair in Deer Park, TX",
+    description:
+      "Foundation leak repair in Deer Park, TX: learn how to distinguish plumbing leaks from drainage problems and compare repair quotes from local pros.",
   },
   "tx/austin": {
     title: "Foundation Repair in Austin, TX | LevelLine Pros",
@@ -132,11 +142,17 @@ export function stateMetadata(guide: StateGuide): Metadata {
 
 export function cityMetadata(stateSlug: string, city: CityGuide): Metadata {
   const override = CITY_OVERRIDES[`${stateSlug}/${city.slug}`];
-  const copy = override ?? {
+  if (override) {
+    return {
+      title: { absolute: override.title },
+      description: clipDescription(override.description),
+      alternates: { canonical: `/states/${stateSlug}/${city.slug}` },
+    };
+  }
+  return pageMetadata(`/states/${stateSlug}/${city.slug}`, {
     title: `Foundation Repair in ${city.city}, ${city.stateCode}`,
     description: `Find Foundation Repair in ${city.city}, ${city.stateCode} for cracks, settlement, and uneven floors. Compare free quotes from local pros.`,
-  };
-  return pageMetadata(`/states/${stateSlug}/${city.slug}`, copy);
+  });
 }
 
 export function contractorMetadata(contractor: Contractor): Metadata {

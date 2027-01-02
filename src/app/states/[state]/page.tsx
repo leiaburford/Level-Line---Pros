@@ -3,7 +3,9 @@ import { notFound } from "next/navigation";
 import { ContractorCard } from "@/components/ContractorCard";
 import { getContractorsByState } from "@/lib/contractors";
 import { formatCostRange } from "@/lib/format";
+import { ContextualLinks } from "@/components/ContextualLinks";
 import { jsonLdScript } from "@/lib/jsonld";
+import { getPageLinks } from "@/lib/ranking-content";
 import { getStateGuide, STATE_GUIDES } from "@/lib/regions";
 import { pageMetadata, stateMetadata } from "@/lib/seo-metadata";
 
@@ -62,6 +64,8 @@ export default async function StatePage({ params }: { params: Promise<{ state: s
           </Link>
         ))}
       </div>
+
+      <ContextualLinks links={getPageLinks(`/states/${guide.slug}`)} />
 
       <h2 className="mt-10 font-serif text-3xl text-slate">Contractors in {guide.state}</h2>
       <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
